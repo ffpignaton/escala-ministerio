@@ -39,6 +39,15 @@
       "massId": "m1",
       "ministerIds": [],
       "id": "b2a7d3da-4bde-4ee0-a20d-f00ef8047df6"
+    },
+    {
+      "date": "2026-11-30",
+      "massId": "m3",
+      "ministerIds": [
+        "3670dad1-4c01-4bea-b4b9-fedc747842f4",
+        "eb5947c9-c5ce-4ac6-983a-186cc1185d28"
+      ],
+      "id": "159e2597-36fe-49a7-a252-f8347c385f40"
     }
   ],
   "notices": []

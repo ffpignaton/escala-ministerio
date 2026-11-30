@@ -1,6 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { Megaphone, Cake } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import BirthdaysModal from './BirthdaysModal';
 
 function getMonthDay(dateStr) {
   if (!dateStr) return null;
@@ -70,6 +71,7 @@ export function NoticesSection() {
 
 export function BirthdaysSection({ currentMonth }) {
   const { ministers } = useApp();
+  const [isOpen, setIsOpen] = useState(false);
 
   const birthdays = useMemo(() => {
     const month = currentMonth.getMonth() + 1;
@@ -80,71 +82,84 @@ export function BirthdaysSection({ currentMonth }) {
       .sort((a, b) => a.md.day - b.md.day);
   }, [ministers, currentMonth]);
 
+  useEffect(() => {
+    if (birthdays.length > 0) {
+      const monthKey = currentMonth.getFullYear() + '-' + currentMonth.getMonth();
+      const shown = sessionStorage.getItem(`birthdays_shown_${monthKey}`);
+      if (!shown) {
+        const timer = setTimeout(() => {
+          setIsOpen(true);
+          sessionStorage.setItem(`birthdays_shown_${monthKey}`, 'true');
+        }, 100);
+        return () => clearTimeout(timer);
+      }
+    }
+  }, [birthdays, currentMonth]);
+
   if (birthdays.length === 0) return null;
 
   return (
-    <div style={{
-      marginBottom: 16,
-      borderRadius: 14,
-      overflow: 'hidden',
-      border: '1px solid var(--border)',
-      backgroundColor: 'var(--cream)',
-      boxShadow: '0 2px 12px rgba(91,53,24,0.07)',
-    }}>
-      {/* Cabeçalho */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 8,
-        padding: '10px 16px',
-        backgroundColor: 'var(--brown-dark)',
-        borderBottom: '2px solid var(--gold)',
-      }}>
-        <Cake size={14} style={{ color: 'var(--gold)', flexShrink: 0 }} />
-        <span style={{
-          fontFamily: "'Cinzel', serif",
-          fontSize: 11,
-          fontWeight: 700,
-          letterSpacing: '0.1em',
-          color: 'var(--gold)',
-          textTransform: 'uppercase',
+    <>
+      <button
+        onClick={() => setIsOpen(true)}
+        style={{
+          width: '100%',
+          marginBottom: 16,
+          borderRadius: 14,
+          overflow: 'hidden',
+          border: '1px solid var(--border)',
+          backgroundColor: 'var(--cream)',
+          boxShadow: '0 2px 12px rgba(91,53,24,0.07)',
+          padding: 0,
+          textAlign: 'left',
+          cursor: 'pointer',
+          display: 'block',
+          outline: 'none',
+        }}
+        className="transition-all hover:opacity-95 hover:scale-[1.01]"
+      >
+        <div style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: '12px 16px',
+          backgroundColor: 'var(--brown-dark)',
+          borderBottom: '1px solid var(--gold)',
         }}>
-          Aniversariantes do mês
-        </span>
-      </div>
-
-      {/* Chips */}
-      <div style={{ padding: '10px 16px', display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-        {birthdays.map((m) => (
-          <div key={m.id} style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 7,
-            borderRadius: 999,
-            padding: '5px 12px',
-            backgroundColor: 'var(--brown-light)',
-            border: '1px solid var(--border)',
-          }}>
-            <Cake size={12} style={{ color: 'var(--gold)', flexShrink: 0 }} />
-            <span style={{
-              fontFamily: "'EB Garamond', serif",
-              fontSize: 15,
-              fontWeight: 600,
-              color: 'var(--text)',
-            }}>
-              {m.name}
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Cake size={16} style={{ color: 'var(--gold)', flexShrink: 0 }} />
             <span style={{
               fontFamily: "'Cinzel', serif",
-              fontSize: 10,
-              color: 'var(--muted)',
-              letterSpacing: '0.04em',
+              fontSize: 12,
+              fontWeight: 700,
+              letterSpacing: '0.12em',
+              color: 'var(--gold)',
+              textTransform: 'uppercase',
             }}>
-              dia {m.md.day}
+              Aniversariantes do mês
             </span>
           </div>
-        ))}
-      </div>
-    </div>
+          <span style={{
+            fontFamily: "'EB Garamond', serif",
+            fontSize: 14,
+            color: 'var(--gold-light)',
+            fontStyle: 'italic',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 4
+          }}>
+            Ver lista ({birthdays.length}) 🎂
+          </span>
+        </div>
+      </button>
+
+      {isOpen && (
+        <BirthdaysModal
+          birthdays={birthdays}
+          currentMonth={currentMonth}
+          onClose={() => setIsOpen(false)}
+        />
+      )}
+    </>
   );
 }

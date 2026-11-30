@@ -1,20 +1,5 @@
 {
-  "ministers": [
-    {
-      "name": "Fabiano Fabri Pignaton",
-      "phone": "27997134106",
-      "birthday": "1981-08-21",
-      "active": true,
-      "id": "25cefb24-646e-49b5-bd36-7033b56f40af"
-    },
-    {
-      "name": "João",
-      "phone": "27 9999-9999",
-      "birthday": "2026-10-20",
-      "active": true,
-      "id": "2d3d2b23-3688-40b5-864b-bb0e2ea92462"
-    }
-  ],
+  "ministers": [],
   "masses": [
     {
       "id": "m1",
@@ -31,17 +16,13 @@
     {
       "date": "2026-09-24",
       "massId": "m3",
-      "ministerIds": [
-        "25cefb24-646e-49b5-bd36-7033b56f40af"
-      ],
+      "ministerIds": [],
       "id": "8b233837-5cf5-4a84-aef0-7bbed0d0f2ac"
     },
     {
       "date": "2026-09-25",
       "massId": "m1",
-      "ministerIds": [
-        "25cefb24-646e-49b5-bd36-7033b56f40af"
-      ],
+      "ministerIds": [],
       "id": "b2a7d3da-4bde-4ee0-a20d-f00ef8047df6"
     }
   ],
